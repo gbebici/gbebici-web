@@ -26,7 +26,7 @@ export default function RateLimitPage() {
           Continue on WhatsApp
         </Link>
         <Link 
-          href="/" 
+          href="/musicproduction" 
           className="inline-block w-full py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
         >
           Back to Home

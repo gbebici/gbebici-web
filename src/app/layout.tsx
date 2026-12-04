@@ -19,19 +19,11 @@ const archivoBlack = Archivo_Black({
   display: 'swap',
 });
 
+// Metadados padrão. Cada página define os seus (home, /shows, /ia, /musicproduction, blog).
 export const metadata: Metadata = {
-  // Domínio oficial: permite que /shows e /blog gerem links canônicos corretos.
+  // Domínio oficial: permite gerar links canônicos corretos.
   metadataBase: new URL("https://www.gabrielbebici.com"),
-  title: "Gabriel Bebici | Professional Music Producer & Mixing Engineer",
-  description: "High-end music production, mixing, and mastering services for international artists worldwide.",
-  keywords: ["Music Producer", "Mixing", "Mastering", "International"],
-  openGraph: {
-    title: "Gabriel | Professional Music Production",
-    description: "Elevate your sound with world-class production.",
-    url: "https://gabrielmusic.com",
-    locale: "en_US",
-    type: "website",
-  },
+  title: "Gabriel Bebici",
 };
 
 export default function RootLayout({
@@ -42,7 +34,7 @@ export default function RootLayout({
   const GTM_ID = 'GTM-5CJCC5CH';
 
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         {/* Injecting GTM */}
         <Script

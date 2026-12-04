@@ -20,7 +20,7 @@ export default function ThankYouPage() {
           Thanks for reaching out, Gabriel will get back to you soon to talk about your music project.
         </p>
         <Link 
-          href="/" 
+          href="/musicproduction" 
           className="inline-block w-full py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity"
         >
           Back to Home
