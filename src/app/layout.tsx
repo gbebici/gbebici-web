@@ -20,6 +20,8 @@ const archivoBlack = Archivo_Black({
 });
 
 export const metadata: Metadata = {
+  // Domínio oficial: permite que /shows e /blog gerem links canônicos corretos.
+  metadataBase: new URL("https://www.gabrielbebici.com"),
   title: "Gabriel Bebici | Professional Music Producer & Mixing Engineer",
   description: "High-end music production, mixing, and mastering services for international artists worldwide.",
   keywords: ["Music Producer", "Mixing", "Mastering", "International"],

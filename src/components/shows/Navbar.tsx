@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { whatsappUrl, trackWhatsAppClick } from "@/lib/site";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -19,17 +20,6 @@ const Navbar = () => {
     { label: "Contato", href: "#contato" },
   ];
 
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Olá, gostaria de fazer um orçamento para um evento particular!");
-    if (typeof window !== "undefined" && window.dataLayer) {
-      window.dataLayer.push({
-        event: "whatsapp_click",
-        label: "",
-        timestamp: new Date().toISOString(),
-      });
-    }
-    window.open(`https://wa.me/5527995096289?text=${message}`, "_blank");
-  };
   return (
 
     <nav className="gabriel-bebici fixed top-0 left-0 right-0 z-50 transition-all duration-500">
@@ -57,8 +47,9 @@ const Navbar = () => {
             ))}
           </div>
           <a
-            href="#"
-            onClick={handleWhatsAppClick}
+            /* Link real para o WhatsApp (antes era "#" e abria uma aba extra) */
+            href={whatsappUrl()}
+            onClick={() => trackWhatsAppClick()}
             target="_blank"
             rel="noopener noreferrer"
             className="text-gold text-xs tracking-[0.15em] uppercase hover:text-gold-light transition-colors duration-300 font-semibold"

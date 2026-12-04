@@ -35,7 +35,7 @@ const AboutSection = () => {
             <div className="space-y-4 text-muted-foreground font-light leading-relaxed text-sm md:text-base">
               <p>
                 Com um repertório de milhares de músicas e uma tradição familiar
-                que atravessa generations, Gabriel Bebici une autenticidade,
+                que atravessa gerações, Gabriel Bebici une autenticidade,
                 sensibilidade e técnica apurada em cada apresentação.
               </p>
               <p>
@@ -44,6 +44,10 @@ const AboutSection = () => {
                 artista, acompanhando o feeling dos convidados. Do MPB mais
                 intimista ao axé retrô envolvente, sempre com a sensibilidade
                 que ocasiões especiais exigem.
+              </p>
+              <p>
+                Casamentos, aniversários, eventos particulares e corporativos em
+                Vitória, na Grande Vitória e em todo o Espírito Santo.
               </p>
             </div>
             <div className="mt-8 pt-8 border-t border-border">
