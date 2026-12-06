@@ -47,7 +47,7 @@ Status: `pronto` = escrito e aguardando aprovação; `publicado AAAA-MM-DD`; vaz
 8. Música para recepção e coquetel: o que tocar enquanto os convidados chegam
 
 ### C. Formatos e tipos de evento
-1. Voz e violão para casamento: quando vale a pena e quando chamar duo ou trio (`pronto`, post 1)
+1. Voz e violão para casamento: quando vale a pena e quando chamar duo ou trio (`publicado 2026-12-06`, post 1)
 2. Música ao vivo para confraternização de fim de ano da empresa
 3. Música ao vivo para evento corporativo: ambiente ou animada?
 4. Música ao vivo para aniversário em casa ou no salão de festas
