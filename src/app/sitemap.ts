@@ -22,6 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      // Página do artista Bebici (carreira autoral).
+      url: `${baseUrl}/bebici`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/musicproduction`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

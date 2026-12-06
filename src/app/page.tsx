@@ -1,5 +1,6 @@
-// Home: porta de entrada neutra com o nome e três caminhos, cada um com página própria.
-// /shows fala só de eventos; /ia, de inteligência artificial; /musicproduction é o site de produção.
+// Home: porta de entrada neutra com o nome e quatro caminhos, cada um com página própria.
+// /shows fala só de eventos; /bebici, da carreira autoral; /ia, de inteligência artificial;
+// /musicproduction é o site de produção.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Instagram } from "lucide-react";
@@ -35,13 +36,20 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Vitória", addressRegion: "ES", addressCountry: "BR" },
 };
 
-// Os três caminhos. Os textos repetem o que cada página já diz.
+// Os quatro caminhos. Os textos repetem o que cada página já diz.
 const paths = [
   {
     href: "/shows",
     kicker: "Ao vivo",
     title: "Shows para eventos",
     text: "Música ao vivo para casamentos, aniversários, eventos particulares e corporativos.",
+    lang: "pt-BR",
+  },
+  {
+    href: "/bebici",
+    kicker: "Carreira autoral",
+    title: "Bebici",
+    text: "Cantor e compositor de MPB. Ouça o álbum Pessoa Física.",
     lang: "pt-BR",
   },
   {
@@ -70,7 +78,7 @@ const Home = () => (
           Gabriel <span className="italic text-gold">Bebici</span>
         </h1>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {paths.map((p) => (
             <Link
               key={p.href}
