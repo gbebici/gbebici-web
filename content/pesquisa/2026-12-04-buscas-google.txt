@@ -1,0 +1,34 @@
+# Google autocomplete (www.google.com/complete/search, hl=pt-BR gl=br), lido em 04/12/2026
+musica ao vivo para casamento -> musica ao vivo para casamento | musica ao vivo em casamento
+voz e violão para casamento -> musicas voz e violao para casamento | voz e violão casamento | voz e violao cerimonia casamento
+quanto custa música ao vivo -> quanto custa musica ao vivo | quanto custa em media musica ao vivo para eventos | preco musica ao vivo | valor musica ao vivo
+música para casamento -> católico | gospel | evangélico | internacional | entrada da noiva | na igreja católica | católico entrada dos padrinhos | cristão | sertanejo | em inglês | na igreja | aleluia | instrumental | entrada dos padrinhos | católico entrada da noiva
+banda para casamento -> rj | sp | bh | curitiba | igreja | campinas | perto de mim | recife | df | salvador | sjc | presidente prudente | valor | em fortaleza | em rio preto
+banda para casamento es -> banda para casamento espirito santo | banda para casamento vitoria es | banda casamento es | evangelico | festa | gospel
+música ao vivo vitória -> música ao vivo vitória es | musica ao vivo vitoria hoje | musica ao vivo vitoria es hoje | bar/barzinho/restaurante musica ao vivo vitoria (intenção de bar, não de contratar)
+música ao vivo para -> eventos (alta) | casamento (alta) | aniversário
+música ao vivo para eventos -> musica ao vivo eventos | quanto custa em media musica ao vivo para eventos | música ao vivo para festas
+música ao vivo para aniversário -> barzinho/restaurante com música ao vivo para comemorar aniversário | musica ao vivo para aniversário
+voz e violão para -> eventos (alta) | relaxar | aniversário | casamento | eventos sp | festa | bar | eventos rj | música voz e violão para dançar | musica voz e violao para eventos | cantor voz e violao para eventos | musicas voz e violao para casamento | musicas mpb voz e violão para ouvir
+música para evento corporativo -> animada | ambiente | instrumental | para video | música para evento empresarial
+música para cerimônia de casamento -> evangélico | católico | na igreja | clássica | instrumental | religiosa | sertaneja | final da cerimônia | saída da cerimônia | de fundo | ideias de música
+casamento em vitória es -> casamento civil | locais para casamento em vitoria es | restaurante para casamento | cartorio | casamento comunitário | casamento intimista vitoria es | casamento ao ar livre em vitoria es
+
+# SERP Google "quanto custa música ao vivo para casamento" (04/12/2026, navegador de nuvem, local não determinado)
+- Pessoas também perguntam: Quanto um DJ cobra por noite? | Quantas músicas precisa ter no casamento? | Quantas músicas dá 1 hora? | Quanto custa um buffet para 100 pessoas para casamento?
+- Concorrência: blogs de bandas de SP ranqueiam com "Quanto custa uma banda para casamento em São Paulo?" (bandablacksp.com.br, 31/10/2026); casamentos.com.br lista fornecedores com "a partir de R$". Nenhum resultado do ES na pág. 1.
+- Visão geral de IA cita fatores: nº de músicos, tempo de apresentação, equipamento de som, data e deslocamento.
+
+# SERP Google "banda para casamento vitória es" (04/12/2026)
+- Pág. 1: perfis de Instagram de bandas locais, diretórios (casamentos.com.br "Os 10 melhores músicos de casamento em Vitória", regalloeventos "108 fornecedores ... valores entre R$ 900 e R$ 4.000", starofservice, organizandoeventos) e 1 site de banda. Nenhum artigo/blog de músico do ES respondendo dúvidas: espaço livre.
+- Pessoas também perguntam: Quanto custa contratar uma banda para um casamento? | Qual a banda mais famosa do Espírito Santo? | Quanto custa para contratar a banda? | Qual o valor médio de um casamento com 100 pessoas?
+- Outras pessoas pesquisaram: Banda para casamento espirito santo | Banda baile espirito santo | Cantor cerimonia casamento | Violinista vitoria es
+
+# SERP Google "voz e violão para casamento" (04/12/2026)
+- Pessoas também perguntam: Quanto custa um voz e violão? | Quais são as 10 melhores músicas para um casamento? | Qual o valor de músicos para casamento? | Qual o valor de DJ para casamento?
+- Visão geral de IA: voz e violão = intimista, cerimônias ao ar livre, mini weddings, recepções e coquetéis; formação híbrida (voz e violão na cerimônia + outros instrumentos na festa); distribuir repertório por momentos (pais e padrinhos, entrada da noiva, alianças, saída, recepção); confirmar som próprio e deslocamento.
+- Resultados: perfis de duplas de SP (Instagram, Perfil da Empresa com produtos e preços), vídeos de músicas em versão voz e violão. Vídeo e perfil no Google aparecem forte.
+
+# Não conferido
+- Google Trends (volume relativo) não consultado. Volumes absolutos não disponíveis (sem ferramenta de palavra-chave). A ordem do autocomplete indica popularidade, não volume.
+- Navegador sem localização definida ("Falha ao determinar o local"): resultados locais podem diferir para quem busca de Vitória.
