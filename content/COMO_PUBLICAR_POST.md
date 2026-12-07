@@ -29,6 +29,19 @@ Outro parágrafo, com **negrito** e [link](/shows).
 
 Campos `title`, `description` e `date` (AAAA-MM-DD) são obrigatórios. Post sem eles é ignorado no build.
 
+Campo opcional `publishAt` agenda o post, com data, hora e fuso, por exemplo `publishAt: 2026-12-09T09:40:00-03:00`.
+No site de produção o post só aparece depois desse horário (as páginas se atualizam sozinhas a cada hora).
+Nas prévias da Vercel ele aparece com o aviso "Prévia · agendado para ...".
+
+## Três áreas, três pastas
+
+- Shows: `content/blog/` → `/blog/<nome>`
+- Bebici (artista): `content/bebici/` → `/bebici/blog/<nome>`
+- IA: `content/ia/` → `/ia/blog/<nome>`
+
+Cada área tem o próprio fecho: shows termina no WhatsApp de shows, Bebici no álbum no Spotify, IA no WhatsApp com mensagem de projeto de IA.
+`/bebici/blog`, `/ia/blog` e `/ia` ficam fora do Google até sair o primeiro post publicado da área.
+
 ## O que o site faz sozinho
 
 - Lista o post em `/blog`, do mais novo para o mais antigo.

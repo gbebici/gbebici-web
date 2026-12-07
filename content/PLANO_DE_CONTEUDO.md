@@ -27,7 +27,7 @@ Ordem do rodízio: **C, A, B, D**, e repete. Não trocar os temas quando o núme
 Status: `pronto` = escrito e aguardando aprovação; `publicado AAAA-MM-DD`; vazio = a escrever.
 
 ### A. Quanto custa e como contratar
-1. Quanto custa música ao vivo para casamento? O que muda o valor
+1. Quanto custa música ao vivo para casamento? O que muda o valor (`agendado 2026-12-09`, leva 1)
 2. Quanto custa voz e violão para casamento e eventos
 3. Como contratar música ao vivo para eventos: o que perguntar antes de fechar
 4. Música ao vivo ou DJ no casamento: qual escolher (ou os dois)
@@ -37,7 +37,7 @@ Status: `pronto` = escrito e aguardando aprovação; `publicado AAAA-MM-DD`; vaz
 8. Quantas horas de música ao vivo contratar para a festa de casamento
 
 ### B. Repertório para cada momento
-1. Música para entrada da noiva: ideias em voz e violão
+1. Música para entrada da noiva: ideias em voz e violão (`agendado 2026-12-12`, leva 1)
 2. Música para entrada dos padrinhos no casamento
 3. Músicas para a saída da cerimônia de casamento
 4. Música para cerimônia de casamento católico: o que costuma tocar
@@ -57,7 +57,7 @@ Status: `pronto` = escrito e aguardando aprovação; `publicado AAAA-MM-DD`; vaz
 8. Música ambiente para jantar de empresa e lançamento
 
 ### D. Eventos na Grande Vitória e no ES
-1. Casamento ao ar livre em Vitória (ES): cuidados com o som e a música
+1. Casamento ao ar livre em Vitória (ES): cuidados com o som e a música (`agendado 2026-12-15`, leva 1)
 2. Casamento na praia no Espírito Santo: como planejar a música
 3. Casamento intimista em Vitória (ES): ideias de música
 4. Casamento nas montanhas capixabas: música para o campo e o frio
@@ -89,3 +89,19 @@ Status: `pronto` = escrito e aguardando aprovação; `publicado AAAA-MM-DD`; vaz
 ## Como o texto vai ao ar
 
 Ver `content/COMO_PUBLICAR_POST.md`. Cada texto entra num ramo próprio com prévia da Vercel; só vai para a `main` (site no ar) depois do ok de Gabriel naquele texto.
+
+## Leva semanal (a partir de dezembro de 2026)
+
+Sete textos por semana, um por dia, em horários variados: **3 de shows, 2 do Bebici e 2 de IA**.
+Shows pesa mais porque é a renda principal e a busca local. Ordem de shows segue o rodízio C, A, B, D.
+
+### Bebici (content/bebici/, endereço /bebici/blog/)
+Só fatos com fonte: releases do álbum e dos singles, Tribuna Online (13/10/2026), e-mails da Groover
+(o que o curador disse que queria fazer, nunca como se já tivesse feito), Spotify.
+Próximos temas: Tocando No Escuro (release próprio), Chove Nem Molha, Gato Do Mato, Sonho, Pagodinho Pesadelo,
+o show de estreia na Casa Caipora, as capas em monotipia, o próximo álbum (só o que ele já disse em público).
+
+### IA (content/ia/, endereço /ia/blog/)
+Fonte: mapa de projetos do Desktop (MAPA-PROJETOS-BLOG.md, 06/12/2026). Nunca o Orquestrador.
+Projetos de cliente (Estúdio Mateus 3D, Mistura's) e da rádio só depois do ok dele e do cliente.
+Próximos temas na ordem do mapa: Tibia 3D (sem arquivos do jogo), Canal Tibia 3D, The Audio Editor (sem dados da emissora).

@@ -1,22 +1,27 @@
 // Página de inteligência artificial.
 // Por enquanto só traz o que o Gabriel já disse publicamente sobre o trabalho com IA.
-// Fica fora do Google (noindex) e do sitemap até ganhar conteúdo de verdade.
+// Fica fora do Google (noindex) e do sitemap até sair o primeiro post de IA (/ia/blog).
 import type { Metadata } from "next";
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/site";
+import { hasLivePosts } from "@/lib/blog";
 
 const TITLE = "Projetos com inteligência artificial | Gabriel Bebici, Vitória (ES)";
 const DESCRIPTION = "Projetos com inteligência artificial de Gabriel Bebici, em Vitória (ES), entre eles para a Rádio Espírito Santo.";
 
-export const metadata: Metadata = {
+export const revalidate = 3600;
+
+export const generateMetadata = (): Metadata => ({
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/ia" },
-  robots: { index: false, follow: true },
+  robots: hasLivePosts("ia") ? { index: true, follow: true } : { index: false, follow: true },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/ia", siteName: "Gabriel Bebici", locale: "pt_BR", type: "website" },
-};
+});
 
-const IaPage = () => (
+const IaPage = () => {
+  const hasBlog = hasLivePosts("ia");
+  return (
   <div className="gabriel-bebici min-h-screen">
     <header className="container mx-auto px-6 pt-6">
       <div className="flex h-14 items-center px-4 md:px-6">
@@ -40,9 +45,17 @@ const IaPage = () => (
         >
           Falar pelo WhatsApp
         </a>
+        {hasBlog && (
+          <p className="mt-10">
+            <Link href="/ia/blog" className="text-gold text-xs tracking-[0.2em] uppercase hover:text-gold-light">
+              Projetos, parte por parte
+            </Link>
+          </p>
+        )}
       </div>
     </main>
   </div>
-);
+  );
+};
 
 export default IaPage;

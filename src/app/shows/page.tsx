@@ -9,7 +9,7 @@ import VideoSection from "@/components/shows/VideoSection";
 // Antes a página usava o rodapé do site de produção, sem nenhum contato.
 import Footer from "@/components/shows/Footer";
 import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/site";
-import { getAllPosts } from "@/lib/blog";
+import { hasLivePosts } from "@/lib/blog";
 
 // Título e descrição próprios da página de shows.
 // Antes ela herdava os do site de produção (em inglês, sobre mixagem).
@@ -81,7 +81,7 @@ const jsonLd = {
 };
 
 const Index = () => {
-    const hasPosts = getAllPosts().length > 0;
+    const hasPosts = hasLivePosts("shows");
     return (
         <div className="min-h-screen">
             <script

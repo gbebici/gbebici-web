@@ -16,6 +16,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Instagram } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
+import { hasLivePosts } from "@/lib/blog";
+
+// Atualiza a cada hora: o link do blog aparece sozinho quando sai o primeiro texto.
+export const revalidate = 3600;
 
 const PAGE_PATH = "/bebici";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
@@ -176,6 +180,14 @@ const BebiciPage = () => (
           >
             Álbum
           </a>
+          {hasLivePosts("bebici") && (
+            <Link
+              href="/bebici/blog"
+              className="hidden sm:inline text-muted-foreground hover:text-foreground text-xs tracking-[0.15em] uppercase transition-colors duration-300"
+            >
+              Blog
+            </Link>
+          )}
           <a
             href="#sobre"
             className="hidden sm:inline text-muted-foreground hover:text-foreground text-xs tracking-[0.15em] uppercase transition-colors duration-300"

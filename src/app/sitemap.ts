@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/site'
-import { getAllPosts } from '@/lib/blog'
+import { type BlogArea, getAllPosts, isLive } from '@/lib/blog'
+
+// Atualiza a cada hora, para os posts agendados entrarem no horário marcado.
+export const revalidate = 3600
 
 // Sitemap lido pelo Google.
 // Antes apontava para gabrielmusic.com (domínio que não é o do site) e não listava /shows.
@@ -42,21 +45,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  // O blog só entra no sitemap quando já tem post publicado.
-  if (posts.length > 0) {
-    pages.push({
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(`${posts[0].date}T12:00:00Z`),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    })
+  // Cada área do blog só entra no sitemap quando já tem post publicado (agendado não conta).
+  const areas: { area: BlogArea; base: string }[] = [
+    { area: 'shows', base: '/blog' },
+    { area: 'bebici', base: '/bebici/blog' },
+    { area: 'ia', base: '/ia/blog' },
+  ]
+  for (const { area, base } of areas) {
+    const posts = getAllPosts(area).filter((p) => isLive(p))
+    if (posts.length === 0) continue
+    // /ia só vai para o Google junto com o primeiro post de IA.
+    if (area === 'ia') {
+      pages.push({ url: `${baseUrl}/ia`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 })
+    }
+    const when = (p: (typeof posts)[number]) => new Date(p.publishAt ?? `${p.date}T12:00:00Z`)
+    pages.push({ url: `${baseUrl}${base}`, lastModified: when(posts[0]), changeFrequency: 'daily', priority: 0.8 })
     for (const post of posts) {
-      pages.push({
-        url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(`${post.date}T12:00:00Z`),
-        changeFrequency: 'monthly',
-        priority: 0.6,
-      })
+      pages.push({ url: `${baseUrl}${base}/${post.slug}`, lastModified: when(post), changeFrequency: 'monthly', priority: 0.6 })
     }
   }
 
