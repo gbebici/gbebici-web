@@ -43,7 +43,7 @@ Cinco dias depois do lançamento, em 23 de setembro, Bebici tocou o álbum intei
 
 ## O disco na imprensa e nas playlists
 
-Em outubro, a Tribuna Online publicou a reportagem [Retrato fiel e emotivo de Gabriel Bebici em novo disco](https://tribunaonline.com.br/at2/musica/retrato-fiel-e-emotivo-de-gabriel-bebici-em-novo-disco-332691), de Flávio Carvalho. Na plataforma Groover, curadores como NOVA MPB FM, The Best of Brazilian Music e Brasilis Musicalis se interessaram em incluir faixas do disco em suas playlists.
+Em outubro, a Tribuna Online publicou a reportagem [Retrato fiel e emotivo de Gabriel Bebici em novo disco](https://tribunaonline.com.br/entretenimento/musica-entretenimento/retrato-fiel-e-emotivo-de-gabriel-bebici-em-novo-disco/), de Flávio Carvalho. "Não era exatamente o propósito, mas esse disco acabou sendo a melhor representação do que eu sou", disse Bebici ao caderno AT2. Na mesma reportagem, contou que planeja lançar o registro ao vivo do show de estreia e que já trabalha no próximo álbum, com mais de 20 composições selecionadas. Na plataforma Groover, curadores como NOVA MPB FM, The Best of Brazilian Music e Brasilis Musicalis se interessaram em incluir faixas do disco em suas playlists.
 
 ## Quem é Bebici
 
