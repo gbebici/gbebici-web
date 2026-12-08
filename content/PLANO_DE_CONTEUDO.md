@@ -98,8 +98,10 @@ Shows pesa mais porque é a renda principal e a busca local. Ordem de shows segu
 ### Bebici (content/bebici/, endereço /bebici/blog/)
 Só fatos com fonte: releases do álbum e dos singles, Tribuna Online (13/10/2026), e-mails da Groover
 (o que o curador disse que queria fazer, nunca como se já tivesse feito), Spotify.
-Próximos temas: Tocando No Escuro (release próprio), Chove Nem Molha, Gato Do Mato, Sonho, Pagodinho Pesadelo,
-o show de estreia na Casa Caipora, as capas em monotipia, o próximo álbum (só o que ele já disse em público).
+Um assunto por texto (pedido de Gabriel em 08/12/2026: os textos juntando vários assuntos ficaram densos).
+Fila escrita em 08/12: faixa a faixa, Coisas Estranhas, Saudade, Tocando No Escuro, o nome e as capas,
+o show de estreia, quem é Bebici. Próximos: Sofá Cama (só quando houver mais material além da ficha),
+Chove Nem Molha, Gato Do Mato, Sonho, Pagodinho Pesadelo, o próximo álbum (só o que ele já disse em público).
 
 ### IA (content/ia/, endereço /ia/blog/)
 Fonte: mapa de projetos do Desktop (MAPA-PROJETOS-BLOG.md, 06/12/2026). Nunca o Orquestrador.
