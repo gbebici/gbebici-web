@@ -95,6 +95,9 @@ Ver `content/COMO_PUBLICAR_POST.md`. Cada texto entra num ramo próprio com pré
 Sete textos por semana, um por dia, em horários variados: **3 de shows, 2 do Bebici e 2 de IA**.
 Shows pesa mais porque é a renda principal e a busca local. Ordem de shows segue o rodízio C, A, B, D.
 
+Leva 1 (9 a 15/12/2026): os 3 de shows foram aprovados e estão agendados na `main`. Os 2 de Bebici e os 2 de IA
+esperam o ok de Gabriel e ficam só no ramo `leva-semanal-blog` até lá.
+
 ### Bebici (content/bebici/, endereço /bebici/blog/)
 Só fatos com fonte: releases do álbum e dos singles, Tribuna Online (13/10/2026), e-mails da Groover
 (o que o curador disse que queria fazer, nunca como se já tivesse feito), Spotify.
