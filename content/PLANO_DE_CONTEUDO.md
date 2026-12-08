@@ -95,14 +95,15 @@ Ver `content/COMO_PUBLICAR_POST.md`. Cada texto entra num ramo próprio com pré
 Sete textos por semana, um por dia, em horários variados: **3 de shows, 2 do Bebici e 2 de IA**.
 Shows pesa mais porque é a renda principal e a busca local. Ordem de shows segue o rodízio C, A, B, D.
 
-Leva 1 (9 a 15/12/2026): os 3 de shows foram aprovados e estão agendados na `main`. Os 2 de Bebici e os 2 de IA
-esperam o ok de Gabriel e ficam só no ramo `leva-semanal-blog` até lá.
+Leva 1 (9/12/2026 a 1/1/2027): publicada na `main` com agendamento: 3 de shows, 7 de Bebici e 2 de IA (ok de Gabriel em 08/12, que liberou postar automático daqui em diante). Próxima leva de Bebici (Sofá Cama e trechos do Faixa a Faixa do CACO) está no ramo `leva-2-bebici`.
 
 ### Bebici (content/bebici/, endereço /bebici/blog/)
 Só fatos com fonte: releases do álbum e dos singles, Tribuna Online (13/10/2026), e-mails da Groover
 (o que o curador disse que queria fazer, nunca como se já tivesse feito), Spotify.
-Próximos temas: Tocando No Escuro (release próprio), Chove Nem Molha, Gato Do Mato, Sonho, Pagodinho Pesadelo,
-o show de estreia na Casa Caipora, as capas em monotipia, o próximo álbum (só o que ele já disse em público).
+Um assunto por texto (pedido de Gabriel em 08/12/2026: os textos juntando vários assuntos ficaram densos).
+Fila escrita em 08/12: faixa a faixa, Coisas Estranhas, Saudade, Tocando No Escuro, o nome e as capas,
+o show de estreia, quem é Bebici. Próximos: Sofá Cama (só quando houver mais material além da ficha),
+Chove Nem Molha, Gato Do Mato, Sonho, Pagodinho Pesadelo, o próximo álbum (só o que ele já disse em público).
 
 ### IA (content/ia/, endereço /ia/blog/)
 Fonte: mapa de projetos do Desktop (MAPA-PROJETOS-BLOG.md, 06/12/2026). Nunca o Orquestrador.
