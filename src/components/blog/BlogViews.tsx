@@ -165,6 +165,19 @@ export const BlogPostView = ({ area, slug }: { area: BlogArea; slug: string }) =
                     <InlineText text={block.text} />
                   </h3>
                 );
+              if (block.type === "youtube")
+                return (
+                  <div key={i} className="relative w-full aspect-video overflow-hidden rounded-sm">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${block.id}${block.start ? `?start=${block.start}` : ""}`}
+                      title="Vídeo do YouTube"
+                      className="absolute inset-0 h-full w-full"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                );
               if (block.type === "ul")
                 return (
                   <ul key={i} className="list-disc pl-6 space-y-2 marker:text-gold">

@@ -23,3 +23,7 @@ A letra fala do contato com o desconhecido, da sensação de ser observado e do 
 - **Trompete**: Oziel Neto
 
 Para ver as outras músicas do disco, leia [Pessoa Física faixa a faixa](/bebici/blog/pessoa-fisica-faixa-a-faixa).
+
+Bebici fala de Tocando No Escuro no Faixa a Faixa do CACO, a partir de 12:30.
+
+@youtube GT3rhFG-F_c 750

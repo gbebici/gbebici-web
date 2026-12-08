@@ -29,3 +29,7 @@ No centro da música está o diálogo entre dois baixos: o baixo de base, de Beb
 - **Captação**: DIVco
 
 Na plataforma Groover, a Revista Arte Brasileira se interessou em escrever sobre a faixa. Para ver as outras músicas do disco, leia [Pessoa Física faixa a faixa](/bebici/blog/pessoa-fisica-faixa-a-faixa).
+
+Bebici conta a história de Coisas Estranhas no Faixa a Faixa do CACO, a partir de 1:24.
+
+@youtube GT3rhFG-F_c 84

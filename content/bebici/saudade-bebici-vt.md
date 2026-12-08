@@ -11,9 +11,15 @@ Saudade é uma parceria de Bebici e VT, lançada em 17 de julho de 2026. Foi o �
 
 A música começou como um desafio técnico: fazer uma harmonia doce e fluida dentro de um compasso composto em 7/4, uma métrica pouco comum. Numa sessão experimental no home estúdio de Bebici, em Jardim da Penha, VT desenvolvia a base harmônica quando Bebici esboçou a melodia principal. A melodia fluiu sobre o ritmo quebrado, e aquele primeiro esboço virou a estrutura definitiva da música.
 
+No Faixa a Faixa do CACO, Bebici explica que o compasso de sete tempos quebra a expectativa de quem escuta e por isso precisa de algo que compense. Em Saudade, quem compensa é a melodia.
+
 ## A letra
 
 O tema veio minutos depois da base. Bebici tinha perdido o pai poucos meses antes, e escreveu a letra por completo, de uma vez só. A canção não se apoia na melancolia. Nas palavras do release, "trata-se de uma perspectiva sobre a beleza de sentir falta e a aceitação do que não retorna".
+
+Ele conta essa história no mesmo vídeo, a partir de 3:43.
+
+@youtube GT3rhFG-F_c 223
 
 ## A gravação
 

@@ -29,7 +29,8 @@ export type BlogBlock =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "youtube"; id: string; start?: number };
 
 export type BlogPost = {
   area: BlogArea;
@@ -60,7 +61,8 @@ const parseFrontmatter = (raw: string) => {
   return { data, body: match[2] };
 };
 
-// Converte o corpo em blocos: "## " título, "### " subtítulo, "- " lista, resto parágrafo.
+// Converte o corpo em blocos: "## " título, "### " subtítulo, "- " lista,
+// "@youtube ID [segundos]" vídeo do YouTube, resto parágrafo.
 const parseBody = (body: string): BlogBlock[] => {
   const blocks: BlogBlock[] = [];
   let paragraph: string[] = [];
@@ -80,6 +82,11 @@ const parseBody = (body: string): BlogBlock[] => {
     if (!line) {
       flushParagraph();
       flushList();
+    } else if (/^@youtube [\w-]{11}( \d+)?$/.test(line)) {
+      flushParagraph();
+      flushList();
+      const [, id, start] = line.split(" ");
+      blocks.push({ type: "youtube", id, start: start ? Number(start) : undefined });
     } else if (line.startsWith("### ")) {
       flushParagraph();
       flushList();
