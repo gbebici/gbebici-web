@@ -5,7 +5,7 @@ const AboutSection = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="sobre" className="gabriel-bebici py-28 md:py-36">
+    <section id="sobre" className="gabriel-bebici scroll-mt-20 py-28 md:py-36">
       <div className="container px-6">
         <div
           ref={ref}

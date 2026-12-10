@@ -97,6 +97,8 @@
     
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    /* Texto corrido das páginas em português numa letra comum (antes herdava a fonte de código do site de produção). */
+    font-family: var(--font-sans), 'Inter', system-ui, sans-serif;
   }
 
   .gabriel-bebici h1, .gabriel-bebici h2, .gabriel-bebici h3, .gabriel-bebici h4 {

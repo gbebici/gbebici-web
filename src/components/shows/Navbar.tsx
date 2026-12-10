@@ -1,40 +1,29 @@
 "use client";
 
-import { useState, useEffect } from "react";
+// Barra de navegação de /shows: fundo fixo (o texto nunca fica sobre a foto) e ocupa espaço
+// próprio no topo, para a foto de abertura começar logo abaixo dela.
+import Link from "next/link";
 import { whatsappUrl, trackWhatsAppClick } from "@/lib/site";
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   const links = [
-    { label: "Sobre", href: "#sobre" },
+    // Mesma ordem das seções na página.
+    { label: "Vídeos", href: "#video" },
     { label: "Formatos", href: "#formatos" },
     { label: "Repertório", href: "#repertorio" },
-    { label: "Vídeo", href: "#video" },
+    { label: "Sobre", href: "#sobre" },
     { label: "Contato", href: "#contato" },
   ];
 
   return (
 
-    <nav className="gabriel-bebici fixed top-0 left-0 right-0 z-50 transition-all duration-500">
-      {/* O mx-auto entra aqui, logo depois de container */}
-      <div className="container mx-auto px-6 pt-4">
-        <div
-          className={`flex h-14 items-center justify-between px-4 md:px-6 transition-all duration-500 ${scrolled
-            ? "rounded-full border border-border/80 bg-background/55 backdrop-blur-sm"
-            : ""
-            }`}
-        >
-          {/* Ajustado de font-serif para font-serif-display para puxar a Playfair Display */}
-          <a href="#hero" className="font-serif-display text-lg tracking-wide text-gold">
+    <nav className="gabriel-bebici sticky top-0 z-50 border-b border-border bg-background">
+      <div className="container mx-auto px-6">
+        <div className="flex h-20 items-center justify-between">
+          {/* GB volta para a página inicial do site */}
+          <Link href="/" className="font-serif-display text-lg tracking-wide text-gold">
             GB
-          </a>
+          </Link>
           <div className="hidden md:flex items-center gap-8">
             {links.map((link) => (
               <a

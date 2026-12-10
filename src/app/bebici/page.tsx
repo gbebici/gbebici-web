@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Instagram } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
 import { hasLivePosts } from "@/lib/blog";
+import PhotoOpening from "@/components/PhotoOpening";
 
 // Atualiza a cada hora: o link do blog aparece sozinho quando sai o primeiro texto.
 export const revalidate = 3600;
@@ -168,8 +169,8 @@ const BebiciPage = () => (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
     {/* Cabeçalho: volta para a home e atalho para ouvir */}
-    <header className="container mx-auto px-6 pt-6">
-      <div className="flex h-14 items-center justify-between px-4 md:px-6">
+    <header className="container mx-auto px-6">
+      <div className="flex h-20 items-center justify-between">
         <Link href="/" className="font-serif-display text-lg tracking-wide text-gold">
           GB
         </Link>
@@ -207,55 +208,39 @@ const BebiciPage = () => (
     </header>
 
     <main>
-      {/* Abertura */}
-      <section className="container mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-36">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[1.15fr_0.85fr] gap-14 md:gap-20 items-center">
-          <div className="animate-fade-in-up">
-            <p className="text-gold-light text-xs md:text-sm tracking-[0.35em] uppercase mb-6">
-              Cantor e compositor · Vitória · ES
-            </p>
-            <h1 className="font-serif-display text-7xl md:text-9xl font-medium leading-[0.95] tracking-tight mb-8">
-              <span className="italic text-gold">Bebici</span>
-            </h1>
-            <p className="text-foreground/85 font-light leading-[1.8] text-base md:text-lg max-w-md mb-3">
-              MPB de Vitória, no Espírito Santo.
-            </p>
-            <p className="text-muted-foreground font-light leading-[1.8] text-sm md:text-base max-w-md mb-12">
-              Pessoa Física, o primeiro álbum solo, saiu em setembro de 2026.
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={LINKS.spotifyAlbum}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block gradient-gold text-primary-foreground font-medium text-xs md:text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-sm hover:scale-105 hover:shadow-[0_0_30px_hsl(var(--gold)/0.3)] active:scale-100 transition-all duration-300"
-              >
-                Ouvir no Spotify
-              </a>
-              <a
-                href={LINKS.appleMusic}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border border-border text-foreground/85 font-medium text-xs md:text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-sm hover:border-gold hover:text-gold transition-colors duration-300"
-              >
-                Apple Music
-              </a>
-            </div>
-          </div>
-
-          <div className="relative animate-fade-in">
-            <div className="aspect-[3/4] overflow-hidden rounded-sm">
-              <img
-                src="/artist-portrait.jpg"
-                alt="Bebici"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-            </div>
-            <div aria-hidden className="absolute -bottom-4 -right-4 w-24 h-24 border border-gold/20 rounded-sm" />
-          </div>
+      {/* Abertura: retrato ocupando a tela, que encolhe e libera as informações (nenhum texto sobre a foto) */}
+      <PhotoOpening src="/artist-portrait.jpg" alt="Bebici" objectPosition="50% 28%" photoSide="left">
+        <p className="text-gold-light text-xs md:text-sm tracking-[0.35em] uppercase mb-6">
+          Cantor e compositor · Vitória · ES
+        </p>
+        <h1 className="font-serif-display text-7xl md:text-8xl lg:text-9xl font-medium leading-[0.95] tracking-tight mb-8">
+          <span className="italic text-gold">Bebici</span>
+        </h1>
+        <p className="text-foreground/85 font-light leading-[1.8] text-base md:text-lg max-w-md mb-3">
+          MPB de Vitória, no Espírito Santo.
+        </p>
+        <p className="text-muted-foreground font-light leading-[1.8] text-sm md:text-base max-w-md mb-10">
+          Pessoa Física, o primeiro álbum solo, saiu em setembro de 2026.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={LINKS.spotifyAlbum}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block gradient-gold text-primary-foreground font-medium text-xs md:text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-sm hover:scale-105 active:scale-100 transition-all duration-300"
+          >
+            Ouvir no Spotify
+          </a>
+          <a
+            href={LINKS.appleMusic}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-border text-foreground/85 font-medium text-xs md:text-sm tracking-[0.2em] uppercase px-8 py-4 rounded-sm hover:text-[hsl(var(--gold))] hover:border-[hsl(var(--gold))] transition-colors duration-300"
+          >
+            Apple Music
+          </a>
         </div>
-      </section>
+      </PhotoOpening>
 
       {/* Álbum */}
       <section id="pessoa-fisica" className="border-t border-border py-24 md:py-32 scroll-mt-8">

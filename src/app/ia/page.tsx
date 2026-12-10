@@ -1,10 +1,10 @@
 // Página de inteligência artificial.
-// Por enquanto só traz o que o Gabriel já disse publicamente sobre o trabalho com IA.
+// Traz o que o Gabriel já disse publicamente sobre o trabalho com IA e a lista dos textos de IA já publicados.
 // Fica fora do Google (noindex) e do sitemap até sair o primeiro post de IA (/ia/blog).
 import type { Metadata } from "next";
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/site";
-import { hasLivePosts } from "@/lib/blog";
+import { getAllPosts, isLive } from "@/lib/blog";
 
 const TITLE = "Projetos com inteligência artificial | Gabriel Bebici, Vitória (ES)";
 const DESCRIPTION = "Projetos com inteligência artificial de Gabriel Bebici, em Vitória (ES), entre eles para a Rádio Espírito Santo.";
@@ -15,16 +15,18 @@ export const generateMetadata = (): Metadata => ({
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/ia" },
-  robots: hasLivePosts("ia") ? { index: true, follow: true } : { index: false, follow: true },
+  robots: getAllPosts("ia").some((p) => isLive(p)) ? { index: true, follow: true } : { index: false, follow: true },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/ia", siteName: "Gabriel Bebici", locale: "pt_BR", type: "website" },
 });
 
 const IaPage = () => {
-  const hasBlog = hasLivePosts("ia");
+  // Textos de IA já publicados (os agendados aparecem sozinhos na hora marcada).
+  const posts = getAllPosts("ia").filter((p) => isLive(p));
+  const hasBlog = posts.length > 0;
   return (
   <div className="gabriel-bebici min-h-screen">
-    <header className="container mx-auto px-6 pt-6">
-      <div className="flex h-14 items-center px-4 md:px-6">
+    <header className="container mx-auto px-6">
+      <div className="flex h-20 items-center">
         <Link href="/" className="font-serif-display text-lg tracking-wide text-gold">GB</Link>
       </div>
     </header>
@@ -46,11 +48,21 @@ const IaPage = () => {
           Falar pelo WhatsApp
         </a>
         {hasBlog && (
-          <p className="mt-10">
-            <Link href="/ia/blog" className="text-gold text-xs tracking-[0.2em] uppercase hover:text-gold-light">
-              Projetos, parte por parte
-            </Link>
-          </p>
+          <section className="mt-20 border-t border-border pt-12">
+            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-8">Projetos, parte por parte</p>
+            <ul className="divide-y divide-border border-y border-border">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/ia/blog/${p.slug}`} className="group flex items-center justify-between gap-6 py-6">
+                    <span className="font-serif-display text-xl md:text-2xl leading-snug group-hover:text-[hsl(var(--gold))] transition-colors duration-300">
+                      {p.title}
+                    </span>
+                    <span aria-hidden className="text-gold transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </main>

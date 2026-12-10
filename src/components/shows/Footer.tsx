@@ -6,7 +6,7 @@ import { whatsappUrl, trackWhatsAppClick, WHATSAPP_NUMBER } from "@/lib/site";
 // showBlogLink: só mostra o link do blog quando já existe post publicado.
 const Footer = ({ showBlogLink = false }: { showBlogLink?: boolean }) => {
   return (
-    <footer id="contato" className="gabriel-bebici py-28 md:py-36 border-t border-border">
+    <footer id="contato" className="gabriel-bebici scroll-mt-20 py-28 md:py-36 border-t border-border">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Contato</p>

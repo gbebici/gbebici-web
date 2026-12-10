@@ -89,11 +89,12 @@ const Index = () => {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Navbar />
+            {/* Ordem: abertura com foto, vídeos (ver em ação), formatos, repertório, sobre, contato */}
             <HeroSection />
-            <AboutSection />
+            <VideoSection />
             <FormatsSection />
             <RepertoireSection />
-            <VideoSection />
+            <AboutSection />
             <Footer showBlogLink={hasPosts} />
         </div>
     );

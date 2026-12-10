@@ -19,7 +19,7 @@ const RepertoireSection = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="repertorio" className="gabriel-bebici py-28 md:py-36">
+    <section id="repertorio" className="gabriel-bebici scroll-mt-20 py-28 md:py-36 bg-secondary/50">
       {/* ADICIONADO mx-auto AQUI para centralizar perfeitamente no build do Vite */}
       <div className="container mx-auto px-6">
         <div

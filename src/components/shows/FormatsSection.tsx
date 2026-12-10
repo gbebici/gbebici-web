@@ -27,7 +27,7 @@ const FormatsSection = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="formatos" className="gabriel-bebici py-28 md:py-36 bg-secondary/50">
+    <section id="formatos" className="gabriel-bebici scroll-mt-20 py-28 md:py-36">
       {/* ADICIONADO mx-auto AQUI para garantir a centralização perfeita no Vite */}
       <div className="container mx-auto px-6">
         <div

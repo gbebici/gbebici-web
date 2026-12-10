@@ -71,7 +71,7 @@ const VideoSection = () => {
   const originUrl = typeof window !== "undefined" ? window.location.origin : "";
 
   return (
-    <section id="video" className="gabriel-bebici py-28 md:py-36 bg-secondary/50">
+    <section id="video" className="gabriel-bebici scroll-mt-20 py-28 md:py-36 bg-secondary/50">
       <div className="container px-6">
         <div
           ref={ref}
