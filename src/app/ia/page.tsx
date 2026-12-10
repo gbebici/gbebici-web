@@ -5,9 +5,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/site";
 import { getAllPosts, isLive } from "@/lib/blog";
+import PhotoOpening from "@/components/PhotoOpening";
 
 const TITLE = "Projetos com inteligência artificial | Gabriel Bebici, Vitória (ES)";
-const DESCRIPTION = "Projetos com inteligência artificial de Gabriel Bebici, em Vitória (ES), entre eles para a Rádio Espírito Santo.";
+const DESCRIPTION = "Projetos com inteligência artificial de Gabriel Bebici, em Vitória (ES).";
 
 export const revalidate = 3600;
 
@@ -30,14 +31,15 @@ const IaPage = () => {
         <Link href="/" className="font-serif-display text-lg tracking-wide text-gold">GB</Link>
       </div>
     </header>
-    <main className="container mx-auto px-6 py-20 md:py-28">
-      <div className="max-w-3xl mx-auto">
+    <main>
+      {/* Abertura com foto, como /shows e /bebici. Foto cortada sem telas nem anotações (10/12/2026). */}
+      <PhotoOpening src="/ia-trabalho.jpg" alt="Gabriel Bebici trabalhando" objectPosition="30% 30%" photoSide="right">
         <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Inteligência artificial</p>
-        <h1 className="font-serif-display text-4xl md:text-6xl font-medium mb-10 leading-tight">
+        <h1 className="font-serif-display text-4xl md:text-6xl font-medium mb-8 leading-tight">
           Projetos com <span className="italic text-gold">IA</span>
         </h1>
-        <p className="text-foreground/85 font-light leading-[1.8] text-base md:text-lg mb-14">
-          Desenvolvo projetos com inteligência artificial em Vitória, no Espírito Santo, entre eles para a Rádio Espírito Santo.
+        <p className="max-w-md text-foreground/85 font-light leading-[1.8] text-base md:text-lg mb-10">
+          Desenvolvo projetos com inteligência artificial em Vitória, no Espírito Santo.
         </p>
         <a
           href={whatsappUrl("Olá, gostaria de conversar sobre um projeto com IA.")}
@@ -47,8 +49,11 @@ const IaPage = () => {
         >
           Falar pelo WhatsApp
         </a>
+      </PhotoOpening>
+      <div className="container mx-auto px-6">
+      <div className="max-w-3xl mx-auto">
         {hasBlog && (
-          <section className="mt-20 border-t border-border pt-12">
+          <section className="my-20 border-t border-border pt-12">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-8">Projetos, parte por parte</p>
             <ul className="divide-y divide-border border-y border-border">
               {posts.map((p) => (
@@ -64,6 +69,7 @@ const IaPage = () => {
             </ul>
           </section>
         )}
+      </div>
       </div>
     </main>
   </div>

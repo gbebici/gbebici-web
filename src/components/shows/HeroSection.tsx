@@ -29,7 +29,7 @@ const HeroSection = () => (
           onClick={() => trackWhatsAppClick()}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-3 rounded-full bg-[#c29c54] px-8 py-4 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-[#1A1814] transition-all duration-300 hover:bg-[#d6af66] hover:-translate-y-0.5"
+          className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--gold))] px-8 py-4 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-[hsl(var(--background))] transition-all duration-300 hover:bg-[hsl(var(--gold-light))] hover:-translate-y-0.5"
         >
           Consultar Disponibilidade
           <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>

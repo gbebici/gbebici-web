@@ -36,9 +36,9 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Vitória", addressRegion: "ES", addressCountry: "BR" },
 };
 
-// Os quatro caminhos, cada um num bloco com foto e um botão claro.
+// Os quatro caminhos, cada um num cartão fechado: foto, rótulo, título, uma linha e o botão, tudo dentro da borda.
+// No computador os quatro ficam lado a lado e aparecem inteiros ao abrir a página; no celular, dois por linha.
 // Os textos repetem o que cada página já diz. Ordem: shows (renda principal), artista, IA, produção.
-// IA ainda não tem foto: o bloco mostra só as letras "IA" no lugar da foto.
 type PathCard = {
   href: string;
   kicker: string;
@@ -46,7 +46,7 @@ type PathCard = {
   text: string;
   cta: string;
   lang: string;
-  image?: { src: string; alt: string; position: string };
+  image: { src: string; alt: string; position: string };
 };
 
 const paths: PathCard[] = [
@@ -57,7 +57,7 @@ const paths: PathCard[] = [
     text: "Música ao vivo para casamentos, aniversários, eventos particulares e corporativos.",
     cta: "Entrar",
     lang: "pt-BR",
-    image: { src: "/hero-bg.jpg", alt: "Gabriel Bebici em apresentação ao vivo", position: "60% 8%" },
+    image: { src: "/hero-bg.jpg", alt: "Gabriel Bebici em apresentação ao vivo", position: "62% 12%" },
   },
   {
     href: "/bebici",
@@ -66,15 +66,16 @@ const paths: PathCard[] = [
     text: "Cantor e compositor de MPB. Ouça o álbum Pessoa Física.",
     cta: "Entrar",
     lang: "pt-BR",
-    image: { src: "/artist-portrait.jpg", alt: "Bebici", position: "50% 28%" },
+    image: { src: "/artist-portrait.jpg", alt: "Bebici", position: "50% 25%" },
   },
   {
     href: "/ia",
     kicker: "Inteligência artificial",
     title: "Projetos com IA",
-    text: "Projetos com inteligência artificial, entre eles para a Rádio Espírito Santo.",
+    text: "Projetos com inteligência artificial em Vitória (ES).",
     cta: "Entrar",
     lang: "pt-BR",
+    image: { src: "/ia-trabalho.jpg", alt: "Gabriel Bebici trabalhando", position: "30% 30%" },
   },
   {
     href: "/musicproduction",
@@ -90,44 +91,35 @@ const paths: PathCard[] = [
 const Home = () => (
   <div className="gabriel-bebici min-h-screen flex flex-col">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    <main className="flex-1 container mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+    <main className="flex-1 container mx-auto px-5 pt-10 pb-14 md:px-6 md:pt-14 md:pb-16">
       <div className="max-w-6xl mx-auto w-full">
-        <p className="text-gold-light text-xs md:text-sm tracking-[0.35em] uppercase mb-5">Vitória · ES · Brasil</p>
-        <h1 className="font-serif-display text-5xl md:text-7xl font-medium leading-[1.05] mb-12 md:mb-16 tracking-tight">
+        <p className="text-gold-light text-[11px] md:text-xs tracking-[0.35em] uppercase mb-3">Vitória · ES · Brasil</p>
+        <h1 className="font-serif-display text-4xl md:text-5xl font-medium leading-[1.05] mb-8 md:mb-10 tracking-tight">
           Gabriel <span className="italic text-gold">Bebici</span>
         </h1>
 
-        {/* Blocos: foto em cima, texto embaixo (nunca texto sobre a foto) e um botão em cada */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+        {/* Cartões: foto em cima e todo o texto dentro do cartão, nunca sobre a foto */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {paths.map((p) => (
             <Link
               key={p.href}
               href={p.href}
               lang={p.lang}
-              className="group flex flex-col overflow-hidden rounded-sm border border-border bg-card transition-colors duration-300 hover:border-[hsl(var(--gold)/0.6)]"
+              className="group flex flex-col overflow-hidden rounded-md border border-border bg-card transition-colors duration-300 hover:border-[hsl(var(--gold)/0.7)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-                {p.image ? (
-                  <img
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    style={{ objectPosition: p.image.position }}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span aria-hidden className="font-serif-display italic text-gold text-8xl md:text-9xl">
-                      IA
-                    </span>
-                  </div>
-                )}
+              <div className="relative aspect-square overflow-hidden bg-secondary">
+                <img
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  style={{ objectPosition: p.image.position }}
+                />
               </div>
-              <div className="flex flex-1 flex-col p-7 md:p-9">
-                <p className="text-gold text-xs tracking-[0.25em] uppercase mb-4">{p.kicker}</p>
-                <h2 className="font-serif-display text-3xl font-medium mb-3">{p.title}</h2>
-                <p className="text-muted-foreground text-base font-light leading-relaxed mb-8">{p.text}</p>
-                <span className="mt-auto inline-flex w-fit items-center gap-3 rounded-sm border border-[hsl(var(--gold)/0.7)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(var(--gold))] transition-colors duration-300 group-hover:bg-[hsl(var(--gold))] group-hover:text-[hsl(var(--background))]">
+              <div className="flex flex-1 flex-col p-4 md:p-5">
+                <p className="text-gold text-[10px] md:text-[11px] tracking-[0.2em] uppercase mb-2">{p.kicker}</p>
+                <h2 className="font-serif-display text-xl md:text-2xl font-medium leading-tight mb-2">{p.title}</h2>
+                <p className="hidden sm:block text-muted-foreground text-sm font-light leading-snug mb-4">{p.text}</p>
+                <span className="mt-auto flex w-full items-center justify-center gap-2 rounded-sm border border-[hsl(var(--gold)/0.7)] py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--gold))] transition-colors duration-300 group-hover:bg-[hsl(var(--gold))] group-hover:text-[hsl(var(--background))]">
                   {p.cta}
                   <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </span>
@@ -137,7 +129,7 @@ const Home = () => (
         </div>
       </div>
     </main>
-    <footer className="container mx-auto px-6 py-10">
+    <footer className="container mx-auto px-5 py-8 md:px-6">
       <div className="max-w-6xl mx-auto flex items-center justify-between text-muted-foreground text-xs">
         <p>© {new Date().getFullYear()} Gabriel Bebici</p>
         <a

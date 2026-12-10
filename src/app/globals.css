@@ -74,26 +74,30 @@
 
   /* ESCOPO GABRIEL BEBICI (Lovable) */
   .gabriel-bebici {
-    --background: 20 10% 8%;
-    --foreground: 40 20% 90%;
-    --card: 20 8% 12%;
-    --card-foreground: 40 20% 90%;
-    --popover: 20 8% 12%;
-    --popover-foreground: 40 20% 90%;
-    --primary: 40 55% 55%;
-    --primary-foreground: 20 10% 8%;
-    --secondary: 20 6% 18%;
-    --secondary-foreground: 40 20% 85%;
-    --muted: 20 6% 15%;
-    --muted-foreground: 30 10% 55%;
-    --accent: 40 45% 45%;
-    --accent-foreground: 40 20% 90%;
-    --border: 30 8% 20%;
-    --input: 30 8% 20%;
-    --ring: 40 55% 55%;
-    --gold: 40 55% 55%;
-    --gold-light: 40 40% 70%;
-    --gold-dark: 40 60% 35%;
+    /* Paleta das páginas em português (10/12/2026, a pedido do Gabriel: sai o branco e dourado).
+       Fundo grafite quente, texto bege-pedra no lugar do branco e destaque em terracota,
+       que conversa com o vermelho da cortina do palco e do moletom das fotos.
+       O nome --gold ficou por compatibilidade com as classes já usadas; a cor agora é terracota. */
+    --background: 20 9% 8%;
+    --foreground: 32 14% 82%;
+    --card: 20 8% 11%;
+    --card-foreground: 32 14% 82%;
+    --popover: 20 8% 11%;
+    --popover-foreground: 32 14% 82%;
+    --primary: 15 50% 53%;
+    --primary-foreground: 20 9% 8%;
+    --secondary: 20 6% 14%;
+    --secondary-foreground: 32 14% 78%;
+    --muted: 20 6% 14%;
+    --muted-foreground: 28 8% 56%;
+    --accent: 14 42% 45%;
+    --accent-foreground: 32 14% 82%;
+    --border: 24 7% 19%;
+    --input: 24 7% 19%;
+    --ring: 15 50% 53%;
+    --gold: 15 50% 53%;
+    --gold-light: 18 36% 66%;
+    --gold-dark: 12 50% 38%;
     
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
@@ -339,7 +343,8 @@
   }
 
   .gabriel-bebici .gradient-gold {
-    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+    /* Botão principal em cor lisa (o degradê dourado saiu com a troca de paleta) */
+    background: hsl(var(--gold));
   }
 
   .gabriel-bebici .gradient-overlay {

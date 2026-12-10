@@ -121,7 +121,7 @@ const VideoSection = () => {
                           aria-label={`Reproduzir ${video.title}`}
                         >
                           <span className="absolute inset-0 bg-background/40 group-hover:bg-background/30 transition-colors duration-300" />
-                          <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-background/60 backdrop-blur-sm text-gold shadow-[0_8px_30px_-8px_hsl(var(--gold)/0.6)] group-hover:scale-110 group-hover:bg-gold group-hover:text-[#1A1814] transition-all duration-300">
+                          <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-background/60 backdrop-blur-sm text-gold shadow-[0_8px_30px_-8px_hsl(var(--gold)/0.6)] group-hover:scale-110 group-hover:bg-gold group-hover:text-[hsl(var(--background))] transition-all duration-300">
                             <Play className="h-6 w-6 ml-0.5" fill="currentColor" />
                           </span>
                         </button>
