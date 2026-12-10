@@ -17,7 +17,7 @@ const Navbar = () => {
 
   return (
 
-    <nav className="gabriel-bebici sticky top-0 z-50 border-b border-border bg-background">
+    <nav className="gabriel-bebici sticky top-0 z-50 border-b border-border">
       <div className="container mx-auto px-6">
         <div className="flex h-20 items-center justify-between">
           {/* GB volta para a página inicial do site */}

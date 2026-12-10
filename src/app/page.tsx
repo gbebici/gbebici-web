@@ -57,7 +57,7 @@ const paths: PathCard[] = [
     text: "Música ao vivo para casamentos, aniversários, eventos particulares e corporativos.",
     cta: "Entrar",
     lang: "pt-BR",
-    image: { src: "/hero-bg.jpg", alt: "Gabriel Bebici em apresentação ao vivo", position: "60% 22%" },
+    image: { src: "/hero-bg.jpg", alt: "Gabriel Bebici em apresentação ao vivo", position: "60% 8%" },
   },
   {
     href: "/bebici",

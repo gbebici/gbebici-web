@@ -50,7 +50,7 @@ const PhotoOpening = ({ src, alt, objectPosition = "50% 30%", photoSide = "left"
         {/* Só no celular: a parte de baixo da foto se mistura ao fundo, sem borda marcada */}
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[hsl(var(--background))] to-transparent md:hidden"
         />
       </div>
 
