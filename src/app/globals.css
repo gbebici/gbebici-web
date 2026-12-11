@@ -18,6 +18,14 @@
   --animation-fade-in: fade-in 0.6s ease-out forwards;
   --animation-fade-in-up: fade-in-up 0.8s ease-out forwards;
 
+  /* Linha fina que desce no aviso "role para ver mais" da abertura com foto (11/12/2026) */
+  --animate-scroll-line: scroll-line 1.8s ease-in-out infinite;
+
+  @keyframes scroll-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }

@@ -102,7 +102,7 @@ const SobreView = ({ locale }: { locale: Locale }) => {
         </div>
       </header>
       <main>
-        <PhotoOpening src="/portfolio/multi-instrumentista.jpg" alt={t.alt} objectPosition="50% 30%" photoSide="left">
+        <PhotoOpening src="/portfolio/multi-instrumentista.jpg" alt={t.alt} objectPosition="50% 30%" photoSide="left" hint={locale === "en" ? "Scroll for more" : "Role para ver mais"}>
           <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{t.kicker}</p>
           <h1 className="font-serif-display text-5xl md:text-7xl font-medium leading-[1] tracking-tight mb-8">
             Gabriel <span className="italic text-gold">Bebici</span>

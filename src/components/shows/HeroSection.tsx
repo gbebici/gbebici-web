@@ -37,6 +37,7 @@ const HeroSection = ({ locale = "pt" }: { locale?: Locale }) => {
       alt={t.alt}
       objectPosition="62% 22%"
       photoSide="right"
+      hint={locale === "en" ? "Scroll for more" : "Role para ver mais"}
     >
       <p className="text-gold-light text-xs md:text-sm tracking-[0.35em] uppercase mb-6">Gabriel Bebici</p>
       <h1 className="font-serif-display text-[2.4rem] leading-[1.1] md:text-5xl lg:text-6xl font-medium mb-6 tracking-tight">

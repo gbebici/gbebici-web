@@ -259,7 +259,7 @@ const BebiciView = ({ locale }: { locale: Locale }) => {
 
     <main>
       {/* Abertura: retrato ocupando a tela, que encolhe e libera as informações (nenhum texto sobre a foto) */}
-      <PhotoOpening src="/pessoa-fisica-capa.jpg" alt={locale === "en" ? "Cover of the album Pessoa Física" : "Capa do álbum Pessoa Física"} objectPosition="50% 45%" photoSide="left">
+      <PhotoOpening src="/pessoa-fisica-capa.jpg" alt={locale === "en" ? "Cover of the album Pessoa Física" : "Capa do álbum Pessoa Física"} objectPosition="50% 45%" photoSide="left" hint={locale === "en" ? "Scroll for more" : "Role para ver mais"}>
         <p className="text-gold-light text-xs md:text-sm tracking-[0.35em] uppercase mb-6">
           {t.kicker}
         </p>

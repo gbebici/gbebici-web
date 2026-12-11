@@ -62,7 +62,7 @@ const IaView = ({ locale }: { locale: Locale }) => {
       </header>
       <main>
         {/* Abertura com foto, como /shows e /bebici. Foto pedida por ele em 11/12/2026 (a que antes abria /bebici). */}
-        <PhotoOpening src="/artist-portrait.jpg" alt={t.alt} objectPosition="50% 28%" photoSide="right">
+        <PhotoOpening src="/artist-portrait.jpg" alt={t.alt} objectPosition="50% 28%" photoSide="right" hint={locale === "en" ? "Scroll for more" : "Role para ver mais"}>
           <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{t.kicker}</p>
           <h1 className="font-serif-display text-4xl md:text-6xl font-medium mb-8 leading-tight">
             {t.h1a}<span className="italic text-gold">{t.h1b}</span>
