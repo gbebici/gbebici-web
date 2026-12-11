@@ -16,6 +16,24 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useRouter } from "next/navigation";
+import type { Locale } from "@/lib/i18n";
+
+const T = {
+  en: {
+    limit: "You've reached the limit. Please try WhatsApp.", fail: "Failed to send message. Please try WhatsApp.", error: "An error occurred. Please try WhatsApp.",
+    msg: "Hi Gabriel, I'd like to talk about my music project!", bg: "LET'S", kicker: "Let's Connect", h2a: "START YOUR", h2b: "PROJECT",
+    quick: "Quick Chat", direct: "Direct line for faster responses", wa: "Let's talk about your demo",
+    name: "Name", namePh: "Your name", email: "Email", details: "Details", detailsPh: "Tell me about your project...", sending: "Sending...", send: "Send Message",
+    thanks: "/thank-you", rate: "/rate-limit",
+  },
+  pt: {
+    limit: "Você chegou ao limite de envios. Fale pelo WhatsApp.", fail: "Não foi possível enviar. Fale pelo WhatsApp.", error: "Algo deu errado. Fale pelo WhatsApp.",
+    msg: "Olá Gabriel, quero conversar sobre meu projeto musical!", bg: "BORA", kicker: "Contato", h2a: "COMECE SEU", h2b: "PROJETO",
+    quick: "Conversa rápida", direct: "Contato direto, resposta mais rápida", wa: "Vamos falar da sua demo",
+    name: "Nome", namePh: "Seu nome", email: "E-mail", details: "Detalhes", detailsPh: "Conte sobre seu projeto...", sending: "Enviando...", send: "Enviar mensagem",
+    thanks: "/obrigado", rate: "/limite",
+  },
+};
 
 // [Mantido idêntico conforme solicitado]
 const WhatsAppIcon = () => (
@@ -24,7 +42,8 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const Contact = () => {
+const Contact = ({ locale = "en" }: { locale?: Locale }) => {
+  const t = T[locale];
   const router = useRouter();
   const form = useForm<FormSchemaData>({
     resolver: zodResolver(formSchema),
@@ -44,24 +63,24 @@ const Contact = () => {
         body: JSON.stringify(data),
       });
       if (response.status === 429) {
-        router.push('/rate-limit');
-        toast.error("You've reached the limit. Please try WhatsApp.");
+        router.push(t.rate);
+        toast.error(t.limit);
         form.reset();
         return;
       }
       if (response.ok) {
-        router.push('/thank-you');
+        router.push(t.thanks);
         form.reset();
       } else {
-        toast.error("Failed to send message. Please try WhatsApp.");
+        toast.error(t.fail);
       }
     } catch {
-      toast.error("An error occurred. Please try WhatsApp.");
+      toast.error(t.error);
     }
   };
 
   const handleWhatsAppClick = () => {
-    const message = encodeURIComponent("Hi Gabriel, I'd like to talk about my music project!");
+    const message = encodeURIComponent(t.msg);
     window.open(`https://wa.me/5527995096289?text=${message}`, "_blank");
   };
 
@@ -69,15 +88,15 @@ const Contact = () => {
     <section id="contact" className="min-h-dvh flex flex-col justify-center py-8 px-4 sm:px-6 relative">
       <div className="absolute top-10 right-0 overflow-hidden pointer-events-none select-none z-0">
         <span className="font-display text-[25vw] font-extrabold text-foreground/[0.015] leading-none">
-          LET'S
+          {t.bg}
         </span>
       </div>
 
       <div className="container mx-auto max-w-4xl relative z-10">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8 md:mb-12">
-          <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-primary mb-2">Let's Connect</p>
+          <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-primary mb-2">{t.kicker}</p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold">
-            START YOUR<br /> <span className="text-muted-foreground">PROJECT</span>
+            {t.h2a}<br /> <span className="text-muted-foreground">{t.h2b}</span>
           </h2>
         </motion.div>
 
@@ -88,10 +107,10 @@ const Contact = () => {
               <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4 md:mb-6 rounded-full bg-[#25D366]/10 flex items-center justify-center">
                 <WhatsAppIcon />
               </div>
-              <h3 className="font-semibold text-lg mb-2">Quick Chat</h3>
-              <p className="text-xs text-muted-foreground mb-6">Direct line for faster responses</p>
+              <h3 className="font-semibold text-lg mb-2">{t.quick}</h3>
+              <p className="text-xs text-muted-foreground mb-6">{t.direct}</p>
               <button onClick={handleWhatsAppClick} className="btn-whatsapp w-full text-xs md:text-sm py-3 px-4 flex items-center justify-center gap-2">
-                <WhatsAppIcon /> Let's talk about your demo
+                <WhatsAppIcon /> {t.wa}
               </button>
             </div>
           </div>
@@ -101,15 +120,15 @@ const Contact = () => {
             <form onSubmit={form.handleSubmit(onSubmit)} className="p-6 md:p-8 bg-secondary/30 rounded-lg space-y-4">
               <FormField control={form.control} name="name" render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-mono text-[10px] uppercase">Name</FormLabel>
+                  <FormLabel className="font-mono text-[10px] uppercase">{t.name}</FormLabel>
                   <FormControl>
-                    <input {...field} className="w-full px-3 py-2 bg-background/50 rounded text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Your name" />
+                    <input {...field} className="w-full px-3 py-2 bg-background/50 rounded text-sm focus:ring-1 focus:ring-primary outline-none" placeholder={t.namePh} />
                   </FormControl>
                 </FormItem>
               )} />
               <FormField control={form.control} name="email" render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-mono text-[10px] uppercase">Email</FormLabel>
+                  <FormLabel className="font-mono text-[10px] uppercase">{t.email}</FormLabel>
                   <FormControl>
                     <input {...field} type="email" className="w-full px-3 py-2 bg-background/50 rounded text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="example@email.com" />
                   </FormControl>
@@ -117,14 +136,14 @@ const Contact = () => {
               )} />
               <FormField control={form.control} name="message" render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-mono text-[10px] uppercase">Details</FormLabel>
+                  <FormLabel className="font-mono text-[10px] uppercase">{t.details}</FormLabel>
                   <FormControl>
-                    <textarea {...field} rows={3} className="w-full px-3 py-2 bg-background/50 rounded text-sm focus:ring-1 focus:ring-primary outline-none resize-none" placeholder="Tell me about your project..." />
+                    <textarea {...field} rows={3} className="w-full px-3 py-2 bg-background/50 rounded text-sm focus:ring-1 focus:ring-primary outline-none resize-none" placeholder={t.detailsPh} />
                   </FormControl>
                 </FormItem>
               )} />
               <button type="submit" disabled={isSubmitting} className="w-full btn-premium py-3 text-sm flex items-center justify-center gap-2">
-                {isSubmitting ? "Sending..." : <><Send className="w-3 h-3" /> Send Message</>}
+                {isSubmitting ? t.sending : <><Send className="w-3 h-3" /> {t.send}</>}
               </button>
             </form>
           </Form>

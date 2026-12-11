@@ -1,5 +1,14 @@
 import { motion } from "framer-motion";
 import { FileText, Music, Mic, RefreshCw, CheckCircle } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+
+const stepsPt = [
+  { icon: FileText, title: "Briefing", description: "Conversamos sobre sua visão, referências e objetivos para a música." },
+  { icon: Music, title: "Produção", description: "Construo a base instrumental, com arranjo e desenho de som." },
+  { icon: Mic, title: "Direção de voz", description: "Direção e apoio para gravar suas melhores tomadas de voz." },
+  { icon: RefreshCw, title: "Ajustes", description: "Refinamos juntos até tudo soar como deve." },
+  { icon: CheckCircle, title: "Entrega final", description: "Arquivos mixados, masterizados e prontos para lançar." },
+];
 
 const steps = [
   {
@@ -31,7 +40,9 @@ const steps = [
   },
 ];
 
-const Process = () => {
+const Process = ({ locale = "en" }: { locale?: Locale }) => {
+  const pt = locale === "pt";
+  const list = pt ? stepsPt : steps;
   return (
     <section id="process" className="py-16 md:py-32 px-4 sm:px-6 relative">
       <div className="container mx-auto max-w-4xl relative z-10">
@@ -43,16 +54,16 @@ const Process = () => {
           className="text-center mb-10 md:mb-16"
         >
           <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-primary mb-3">
-            Process & Pricing
+            {pt ? "Processo e preço" : "Process & Pricing"}
           </p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold">
-            HOW WE<br />
-            <span className="text-muted-foreground">WORK</span>
+            {pt ? "COMO" : "HOW WE"}<br />
+            <span className="text-muted-foreground">{pt ? "TRABALHAMOS" : "WORK"}</span>
           </h2>
         </motion.div>
 
         <div className="space-y-0 mb-12 md:mb-20">
-          {steps.map((step, index) => (
+          {list.map((step, index) => (
             <motion.div
               key={step.title}
               initial={{ opacity: 0, x: -30 }}
@@ -86,12 +97,12 @@ const Process = () => {
           className="text-center p-8 md:p-12 bg-secondary/30"
         >
           <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2">
-            Full Music Production
+            {pt ? "Produção musical completa" : "Full Music Production"}
           </p>
           <p className="font-sans text-6xl sm:text-7xl md:text-8xl font-bold text-foreground mb-2">
             <span className="text-primary tracking-tight">€ 970</span>
           </p>
-          <p className="font-mono text-xs text-muted-foreground mb-6 md:mb-8">Starting price · 3–4 weeks delivery</p>
+          <p className="font-mono text-xs text-muted-foreground mb-6 md:mb-8">{pt ? "Preço inicial · entrega em 3 a 4 semanas" : "Starting price · 3–4 weeks delivery"}</p>
           <a
             href="#contact"
             className="btn-premium inline-block"
@@ -102,7 +113,7 @@ const Process = () => {
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            Get Started
+            {pt ? "Começar" : "Get Started"}
           </a>
         </motion.div>
       </div>

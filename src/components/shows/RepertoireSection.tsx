@@ -1,6 +1,8 @@
 "use client";
 
-const genres = [
+const genresEn = ["MPB", "Bossa Nova", "Brazilian Rock", "Samba", "Retro Axé", "Xote", "Baião", "Samba-Rock", "Reggae", "International Hits"];
+
+const genresPt = [
   "MPB",
   "Bossa Nova",
   "Rock Nacional",
@@ -14,8 +16,11 @@ const genres = [
 ];
 
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import type { Locale } from "@/lib/i18n";
 
-const RepertoireSection = () => {
+const RepertoireSection = ({ locale = "pt" }: { locale?: Locale }) => {
+  const en = locale === "en";
+  const genres = en ? genresEn : genresPt;
   const { ref, isVisible } = useScrollReveal();
 
   return (
@@ -27,12 +32,14 @@ const RepertoireSection = () => {
           className={`transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           <div className="text-center mb-16">
-            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Curadoria Musical</p>
+            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{en ? "Musical Curation" : "Curadoria Musical"}</p>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium">
-              <span className="italic text-gold">Repertório</span>
+              <span className="italic text-gold">{en ? "Repertoire" : "Repertório"}</span>
             </h2>
             <p className="text-muted-foreground text-sm font-light mt-4 max-w-lg mx-auto">
-              Uma seleção refinada dos melhores gêneros da música brasileira, adaptada ao tom do seu evento.
+              {en
+                ? "A refined selection of the best genres of Brazilian music, adapted to the tone of your event."
+                : "Uma seleção refinada dos melhores gêneros da música brasileira, adaptada ao tom do seu evento."}
             </p>
           </div>
 

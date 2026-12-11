@@ -11,6 +11,13 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
+import type { Locale } from "@/lib/i18n";
+
+const T = {
+  pt: { kicker: "Ao Vivo", h2a: "Veja em ", h2b: "ação", sel: (n: number) => `Uma seleção de ${n} performances que traduzem a atmosfera dos eventos.`, play: "Reproduzir", prev: "Vídeo anterior", next: "Próximo vídeo", nav: "Navegar entre vídeos", go: "Ir para vídeo", tap: "Toque no play para assistir" },
+  en: { kicker: "Live", h2a: "See it in ", h2b: "action", sel: (n: number) => `A selection of ${n} performances that capture the atmosphere of the events.`, play: "Play", prev: "Previous video", next: "Next video", nav: "Browse videos", go: "Go to video", tap: "Tap play to watch" },
+};
+
 const videos = [
   { id: "Fl0h4EvHGvg", title: "Gabriel Bebici ao vivo — Performance 1" },
   { id: "MLP6qXHYa18", title: "Gabriel Bebici ao vivo — Performance 2" },
@@ -19,7 +26,8 @@ const videos = [
   { id: "Y_uYapMtmpI", title: "Gabriel Bebici ao vivo — Performance 5" },
 ];
 
-const VideoSection = () => {
+const VideoSection = ({ locale = "pt" }: { locale?: Locale }) => {
+  const t = T[locale];
   const { ref, isVisible } = useScrollReveal();
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
@@ -78,12 +86,12 @@ const VideoSection = () => {
           className={`transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           <div className="text-center mb-16">
-            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Ao Vivo</p>
+            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{t.kicker}</p>
             <h2 className="font-serif-display text-3xl md:text-4xl font-medium">
-              Veja em <span className="italic text-gold">ação</span>
+              {t.h2a}<span className="italic text-gold">{t.h2b}</span>
             </h2>
             <p className="text-muted-foreground text-sm font-light mt-4 max-w-lg mx-auto leading-relaxed">
-              Uma seleção de {videos.length} performances que traduzem a atmosfera dos eventos.
+              {t.sel(videos.length)}
             </p>
           </div>
 
@@ -118,7 +126,7 @@ const VideoSection = () => {
                           style={{
                             backgroundImage: `url(https://i.ytimg.com/vi/${video.id}/hqdefault.jpg)`,
                           }}
-                          aria-label={`Reproduzir ${video.title}`}
+                          aria-label={`${t.play} ${video.title}`}
                         >
                           <span className="absolute inset-0 bg-background/40 group-hover:bg-background/30 transition-colors duration-300" />
                           <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-background/60 backdrop-blur-sm text-gold shadow-[0_8px_30px_-8px_hsl(var(--gold)/0.6)] group-hover:scale-110 group-hover:bg-gold group-hover:text-[hsl(var(--background))] transition-all duration-300">
@@ -141,7 +149,7 @@ const VideoSection = () => {
             <div className="flex items-center justify-center gap-4 mt-8 md:hidden">
               <button
                 type="button"
-                aria-label="Vídeo anterior"
+                aria-label={t.prev}
                 onClick={() => api?.scrollPrev()}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-background/60 text-gold backdrop-blur-sm hover:bg-gold/10 active:scale-95 transition-all duration-200"
               >
@@ -157,7 +165,7 @@ const VideoSection = () => {
                   aria-valuemin={1}
                   aria-valuemax={count}
                   aria-valuenow={current + 1}
-                  aria-label="Navegar entre vídeos"
+                  aria-label={t.nav}
                 >
                   <div className="w-full h-[3px] bg-gold/15 rounded-full overflow-hidden">
                     <div
@@ -174,7 +182,7 @@ const VideoSection = () => {
 
               <button
                 type="button"
-                aria-label="Próximo vídeo"
+                aria-label={t.next}
                 onClick={() => api?.scrollNext()}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-background/60 text-gold backdrop-blur-sm hover:bg-gold/10 active:scale-95 transition-all duration-200"
               >
@@ -188,7 +196,7 @@ const VideoSection = () => {
                 <button
                   key={i}
                   type="button"
-                  aria-label={`Ir para vídeo ${i + 1}`}
+                  aria-label={`${t.go} ${i + 1}`}
                   onClick={() => api?.scrollTo(i)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? "w-8 bg-gold" : "w-1.5 bg-gold/30 hover:bg-gold/60"
                     }`}
@@ -197,7 +205,7 @@ const VideoSection = () => {
             </div>
 
             <p className="text-center text-gold-light/60 text-[10px] tracking-[0.3em] uppercase mt-5 md:hidden">
-              Toque no play para assistir
+              {t.tap}
             </p>
           </div>
         </div>

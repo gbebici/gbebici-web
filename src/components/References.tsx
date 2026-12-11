@@ -1,6 +1,8 @@
 "use client";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
+
 
 const videoReviews = [
   {
@@ -26,7 +28,8 @@ const getYouTubeSettings = (url: string) => {
   };
 };
 
-export default function References() {
+export default function References({ locale = "en" }: { locale?: Locale }) {
+  const pt = locale === "pt";
   const [isPlaying, setIsPlaying] = useState<number | null>(null);
 
   return (
@@ -41,11 +44,11 @@ export default function References() {
           className="mb-6 md:mb-10 text-center md:text-left" // 2. Margens inferiores reduzidas
         >
           <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-primary mb-2">
-            References
+            {pt ? "Referências" : "References"}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">
-            WHAT ARTISTS<br />
-            <span className="text-muted-foreground text-white">SAY</span>
+            {pt ? "O QUE OS ARTISTAS" : "WHAT ARTISTS"}<br />
+            <span className="text-muted-foreground text-white">{pt ? "DIZEM" : "SAY"}</span>
           </h2>
         </motion.div>
 
@@ -96,7 +99,7 @@ export default function References() {
 
                     <div className="absolute bottom-0 left-0 pointer-events-none bg-gradient-to-t from-black to-transparent p-3 md:p-4 w-full">
                       <p className="text-white font-bold text-xs md:text-sm uppercase tracking-tighter">{video.name}</p>
-                      <p className="text-zinc-400 text-[9px] md:text-[10px] uppercase tracking-widest">{video.role}</p>
+                      <p className="text-zinc-400 text-[9px] md:text-[10px] uppercase tracking-widest">{pt ? "Artista" : video.role}</p>
                     </div>
                   </div>
                 )}

@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
+
 
 interface Track {
   title: string;
@@ -113,7 +115,8 @@ const PortfolioCard = ({ track, index }: { track: Track; index: number }) => {
   );
 };
 
-const PortfolioGrid = () => {
+const PortfolioGrid = ({ locale = "en" }: { locale?: Locale }) => {
+  const pt = locale === "pt";
   const [showAll, setShowAll] = useState(false);
   const initialDisplayCount = 2;
   const visibleTracks = showAll ? tracks : tracks.slice(0, initialDisplayCount);
@@ -137,12 +140,12 @@ const PortfolioGrid = () => {
           className="mb-6 md:mb-8" // 2. Espaço inferior reduzido
         >
           <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-primary mb-2">
-            Portfolio
+            {pt ? "Portfólio" : "Portfolio"}
           </p>
           {/* Texto principal levemente reduzido para evitar quebra excessiva */}
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold">
-            SELECTED<br />
-            <span className="text-muted-foreground">WORKS</span>
+            {pt ? "TRABALHOS" : "SELECTED"}<br />
+            <span className="text-muted-foreground">{pt ? "SELECIONADOS" : "WORKS"}</span>
           </h2>
         </motion.div>
 
@@ -160,7 +163,7 @@ const PortfolioGrid = () => {
               onClick={() => setShowAll(!showAll)}
               className="px-6 py-3 md:px-8 md:py-4 bg-transparent border border-white/20 hover:border-primary hover:text-primary transition-all duration-300 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase flex items-center gap-3 group"
             >
-              <span>{showAll ? "Show Less" : "View Full Portfolio"}</span>
+              <span>{showAll ? (pt ? "Ver menos" : "Show Less") : pt ? "Ver portfólio completo" : "View Full Portfolio"}</span>
               <motion.span
                 animate={{ rotate: showAll ? 180 : 0 }}
                 className="text-lg"

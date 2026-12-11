@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
+import { PAGES } from '@/lib/i18n';
 
 const redis = new Redis({
     url: process.env.UPSTASH_REDIS_REST_URL!,
@@ -14,7 +15,48 @@ const rateLimiter = new Ratelimit({
     prefix: '@upstash/ratelimit',
 });
 
+// Idioma: cada página principal existe em português (endereço principal) e em inglês (/en).
+const PT_TO_EN: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((p) => [p.pt, p.en]));
+const EN_TO_PT: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((p) => [p.en, p.pt]));
+const LANG_COOKIE = 'lang';
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|lighthouse|vercel/i;
+
+// Navegador sem português na lista de idiomas aceitos vai para a versão em inglês.
+const prefersPortuguese = (acceptLanguage: string | null) =>
+    !acceptLanguage || acceptLanguage.toLowerCase().split(',').some((part) => part.trim().startsWith('pt'));
+
+const redirectTo = (req: NextRequest, pathname: string) => {
+    const url = req.nextUrl.clone();
+    url.pathname = pathname;
+    url.searchParams.delete('lang');
+    return NextResponse.redirect(url, 307);
+};
+
+// Decide se a página precisa trocar de idioma. Ordem: botão PT/EN (?lang=), escolha guardada, idioma do navegador.
+const languageRedirect = (req: NextRequest): NextResponse | null => {
+    const path = req.nextUrl.pathname;
+    const asked = req.nextUrl.searchParams.get('lang');
+    if (asked === 'pt' || asked === 'en') {
+        const target = asked === 'en' ? (PT_TO_EN[path] ?? path) : (EN_TO_PT[path] ?? path);
+        const res = redirectTo(req, target);
+        res.cookies.set(LANG_COOKIE, asked, { maxAge: 60 * 60 * 24 * 365, path: '/', sameSite: 'lax' });
+        return res;
+    }
+    const saved = req.cookies.get(LANG_COOKIE)?.value;
+    if (saved === 'en' && PT_TO_EN[path]) return redirectTo(req, PT_TO_EN[path]);
+    if (saved === 'pt' && EN_TO_PT[path]) return redirectTo(req, EN_TO_PT[path]);
+    if (!saved && PT_TO_EN[path] && !BOT.test(req.headers.get('user-agent') ?? '') && !prefersPortuguese(req.headers.get('accept-language'))) {
+        return redirectTo(req, PT_TO_EN[path]);
+    }
+    return null;
+};
+
 export async function proxy(req: NextRequest) {
+
+    if (req.method === 'GET' && !req.nextUrl.pathname.startsWith('/api')) {
+        const redirect = languageRedirect(req);
+        if (redirect) return redirect;
+    }
 
     if (req.nextUrl.pathname.startsWith('/api/send')) {
         const forwardedFor = req.headers.get('x-forwarded-for');

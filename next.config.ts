@@ -12,6 +12,11 @@ const cspHeader = `
 `.replace(/\n/g, '').replace(/\s{2,}/g, ' ').trim();
 
 const nextConfig: NextConfig = {
+  // O site de produção mudou de endereço (11/12/2026): /musicproduction agora é /producao,
+  // com a versão em inglês em /en/production (o proxy manda quem tem navegador em inglês para lá).
+  async redirects() {
+    return [{ source: '/musicproduction', destination: '/producao', permanent: true }];
+  },
   async headers() {
     return [
       {

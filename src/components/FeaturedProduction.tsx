@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
+import type { Locale } from "@/lib/i18n";
 
-const FeaturedProduction = () => {
+
+const FeaturedProduction = ({ locale = "en" }: { locale?: Locale }) => {
+  const pt = locale === "pt";
   // Usar o domínio nocookie ajuda a evitar bloqueios de privacidade/cookies
   const videoId = "QXNZi1xz-_I";
   const startTime = 93;
@@ -19,7 +22,7 @@ const FeaturedProduction = () => {
         >
           {/* 2. Reduzido margem inferior de mb-4 para mb-2 */}
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary mb-2">
-            Featured Production
+            {pt ? "Produção em destaque" : "Featured Production"}
           </p>
 
           {/* 3. Reduzido margem inferior de mb-8 para mb-5 e diminuído sutilmente o texto no mobile */}
@@ -43,10 +46,9 @@ const FeaturedProduction = () => {
           </div>
 
           <div className="flex flex-wrap gap-3 justify-start">
-            <span className="badge-special">Indie Pop Production</span>
-            <span className="badge-special">Production</span>
-            <span className="badge-special">Arrangement</span>
-            <span className="badge-special">Mix</span>
+            {(pt ? ["Produção Indie Pop", "Produção", "Arranjo", "Mixagem"] : ["Indie Pop Production", "Production", "Arrangement", "Mix"]).map((b) => (
+              <span key={b} className="badge-special">{b}</span>
+            ))}
           </div>
         </motion.div>
       </div>

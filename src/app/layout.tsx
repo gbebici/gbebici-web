@@ -19,7 +19,7 @@ const archivoBlack = Archivo_Black({
   display: 'swap',
 });
 
-// Metadados padrão. Cada página define os seus (home, /shows, /ia, /musicproduction, blog).
+// Metadados padrão. Cada página define os seus, em português e em inglês (/en). Ver src/lib/i18n.ts.
 export const metadata: Metadata = {
   // Domínio oficial: permite gerar links canônicos corretos.
   metadataBase: new URL("https://www.gabrielbebici.com"),

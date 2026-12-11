@@ -2,6 +2,13 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+
+// Textos da página em inglês e a tradução para a versão em português.
+const T = {
+  en: { h1: "MAKE YOUR MUSIC MATTER.", h2: "REMOTE PRODUCTION. GET YOUR SONG FINISHED.", cta: "GET A FREE CONSULTATION", a1: "Available for", a2: "worldwide remote collaboration.", msg: "Hi Gabriel, I'd like to talk about my music project!" },
+  pt: { h1: "FAÇA SUA MÚSICA VALER.", h2: "PRODUÇÃO A DISTÂNCIA. SUA MÚSICA FINALIZADA.", cta: "CONVERSA GRATUITA", a1: "Trabalho a distância", a2: "com artistas do mundo todo.", msg: "Olá Gabriel, quero conversar sobre meu projeto musical!" },
+};
 
 declare global {
   interface Window {
@@ -9,7 +16,8 @@ declare global {
   }
 }
 
-const Hero = () => {
+const Hero = ({ locale = "en" }: { locale?: Locale }) => {
+  const t = T[locale];
   const handleWhatsAppClick = () => {
     try {
       if (typeof window !== "undefined") {
@@ -23,7 +31,7 @@ const Hero = () => {
       console.error("Erro no GTM:", e);
     }
 
-    const message = encodeURIComponent("Hi Gabriel, I'd like to talk about my music project!");
+    const message = encodeURIComponent(t.msg);
     window.open(`https://wa.me/5527995096289?text=${message}`, "_blank");
   };
 
@@ -42,7 +50,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="font-display text-[3vw] sm:text-[5vw] md:text-[4.5vw] lg:text-[3vw] font-black leading-none tracking-tighter mt-6 pt-12  flex flex-col items-center text-center w-full uppercase whitespace-nowrap scale-y-[2.5] origin-bottom"
         >
-          MAKE YOUR MUSIC MATTER.
+          {t.h1}
         </motion.h1>
 
         {/* Subtítulo */}
@@ -52,7 +60,7 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="font-sans text-[2vw] sm:text-xs md:text-sm lg:text-[15px] text-muted-foreground tracking-[0.15em] md:tracking-[0.2em] uppercase mb-1 md:mb-2 whitespace-nowrap"
         >
-          REMOTE PRODUCTION. GET YOUR SONG FINISHED.
+          {t.h2}
         </motion.h2>
 
         {/* Container do Vídeo */}
@@ -89,7 +97,7 @@ const Hero = () => {
             onClick={handleWhatsAppClick}
             className="bg-[#E6C35C] hover:bg-[#D4B254] text-black font-bold text-xs md:text-sm py-3 px-8 md:py-3.5 md:px-12 rounded-sm transition-colors uppercase tracking-widest w-full sm:w-auto shadow-lg cursor-pointer"
           >
-            GET A FREE CONSULTATION
+            {t.cta}
           </button>
 
           {/* TEXTO DE VOLTA PRO FLUXO: mt-3 mantém ele coladinho no botão */}
@@ -97,8 +105,8 @@ const Hero = () => {
 
             {/* Texto centralizado perfeitamente embaixo do botão */}
             <div className="font-mono text-xs md:text-sm text-muted-foreground opacity-80 leading-tight text-center">
-              <p>Available for</p>
-              <p>worldwide remote collaboration.</p>
+              <p>{t.a1}</p>
+              <p>{t.a2}</p>
             </div>
 
             {/* Seta na ponta direita, livre para ir até o limite do monitor/scrollbar */}
