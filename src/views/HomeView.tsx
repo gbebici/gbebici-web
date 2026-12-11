@@ -59,22 +59,22 @@ type PathCard = {
 
 const IMG = {
   shows: { src: "/hero-bg.jpg", position: "62% 12%" },
-  bebici: { src: "/artist-portrait.jpg", position: "50% 25%" },
-  ia: { src: "/ia-trabalho.jpg", position: "30% 30%" },
+  bebici: { src: "/pessoa-fisica-capa.jpg", position: "50% 50%" },
+  ia: { src: "/artist-portrait.jpg", position: "50% 25%" },
   producao: { src: "/studio-image2.jpeg", position: "50% 40%" },
 };
 
 const PATHS: Record<Locale, PathCard[]> = {
   pt: [
     { page: "shows", kicker: "Ao vivo", title: "Shows para eventos", text: "Música ao vivo para casamentos, aniversários, eventos particulares e corporativos.", cta: "Entrar", image: { ...IMG.shows, alt: "Gabriel Bebici em apresentação ao vivo" } },
-    { page: "bebici", kicker: "Carreira autoral", title: "Bebici", text: "Cantor e compositor de MPB. Ouça o álbum Pessoa Física.", cta: "Entrar", image: { ...IMG.bebici, alt: "Bebici" } },
-    { page: "ia", kicker: "Inteligência artificial", title: "Projetos com IA", text: "Projetos com inteligência artificial em Vitória (ES).", cta: "Entrar", image: { ...IMG.ia, alt: "Gabriel Bebici trabalhando" } },
+    { page: "bebici", kicker: "Carreira autoral", title: "Bebici", text: "Cantor e compositor de MPB. Ouça o álbum Pessoa Física.", cta: "Entrar", image: { ...IMG.bebici, alt: "Capa do álbum Pessoa Física" } },
+    { page: "ia", kicker: "Inteligência artificial", title: "Projetos com IA", text: "Projetos com inteligência artificial em Vitória (ES).", cta: "Entrar", image: { ...IMG.ia, alt: "Gabriel Bebici" } },
     { page: "producao", kicker: "Estúdio", title: "Produção musical", text: "Produção a distância. Sua música finalizada.", cta: "Entrar", image: { ...IMG.producao, alt: "Gabriel Bebici no estúdio" } },
   ],
   en: [
     { page: "shows", kicker: "Live", title: "Shows for events", text: "Live music for weddings, birthdays, private and corporate events.", cta: "Enter", image: { ...IMG.shows, alt: "Gabriel Bebici performing live" } },
-    { page: "bebici", kicker: "Original music", title: "Bebici", text: "MPB singer and songwriter. Listen to the album Pessoa Física.", cta: "Enter", image: { ...IMG.bebici, alt: "Bebici" } },
-    { page: "ia", kicker: "Artificial intelligence", title: "AI projects", text: "Artificial intelligence projects in Vitória, Brazil.", cta: "Enter", image: { ...IMG.ia, alt: "Gabriel Bebici at work" } },
+    { page: "bebici", kicker: "Original music", title: "Bebici", text: "MPB singer and songwriter. Listen to the album Pessoa Física.", cta: "Enter", image: { ...IMG.bebici, alt: "Cover of the album Pessoa Física" } },
+    { page: "ia", kicker: "Artificial intelligence", title: "AI projects", text: "Artificial intelligence projects in Vitória, Brazil.", cta: "Enter", image: { ...IMG.ia, alt: "Gabriel Bebici" } },
     { page: "producao", kicker: "Studio", title: "Music Production", text: "Remote production. Get your song finished.", cta: "Enter", image: { ...IMG.producao, alt: "Gabriel Bebici in the studio" } },
   ],
 };

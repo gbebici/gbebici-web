@@ -14,7 +14,7 @@ const T = {
   pt: {
     title: "Projetos com inteligência artificial | Gabriel Bebici, Vitória (ES)",
     description: "Projetos com inteligência artificial de Gabriel Bebici, em Vitória (ES).",
-    alt: "Gabriel Bebici trabalhando",
+    alt: "Gabriel Bebici",
     kicker: "Inteligência artificial",
     h1a: "Projetos com ",
     h1b: "IA",
@@ -26,7 +26,7 @@ const T = {
   en: {
     title: "Artificial intelligence projects | Gabriel Bebici, Vitória, Brazil",
     description: "Artificial intelligence projects by Gabriel Bebici, in Vitória, Espírito Santo, Brazil.",
-    alt: "Gabriel Bebici at work",
+    alt: "Gabriel Bebici",
     kicker: "Artificial intelligence",
     h1a: "Projects with ",
     h1b: "AI",
@@ -61,8 +61,8 @@ const IaView = ({ locale }: { locale: Locale }) => {
         </div>
       </header>
       <main>
-        {/* Abertura com foto, como /shows e /bebici. Foto cortada sem telas nem anotações (10/12/2026). */}
-        <PhotoOpening src="/ia-trabalho.jpg" alt={t.alt} objectPosition="30% 30%" photoSide="right">
+        {/* Abertura com foto, como /shows e /bebici. Foto pedida por ele em 11/12/2026 (a que antes abria /bebici). */}
+        <PhotoOpening src="/artist-portrait.jpg" alt={t.alt} objectPosition="50% 28%" photoSide="right">
           <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{t.kicker}</p>
           <h1 className="font-serif-display text-4xl md:text-6xl font-medium mb-8 leading-tight">
             {t.h1a}<span className="italic text-gold">{t.h1b}</span>
